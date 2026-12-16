@@ -1080,7 +1080,6 @@ html.no-notes .note--arrow { display: none; }
 
 /* «Как всё устроено» — кнопка под сеткой */
 .how > .cta-row { justify-content: flex-start; }
-.how .how-time .hd-plain { font-size: calc(56px * var(--hz)); }
 
 /* ведущие: конкретная роль в 10 днях */
 .host-demo {
@@ -1187,13 +1186,8 @@ html.no-notes .note--arrow { display: none; }
 }
 .next-fine { padding-top: 20px; font-size: 15px; color: var(--muted); }
 
-/* «Как всё устроено»: 4 плитки + тёмная, без пустых ячеек (1 / 2 / 3 колонки явно) */
-.how-grid--five { grid-template-columns: 1fr; }
+/* «Как всё устроено»: четыре плитки — одна колонка, от 640px сетка 2×2 */
+.how-grid--four { grid-template-columns: 1fr; }
 @media (min-width: 640px) {
-  .how-grid--five { grid-template-columns: repeat(2, 1fr); }
-  .how-grid--five .how-time { grid-column: 1 / -1; }
-}
-@media (min-width: 1000px) {
-  .how-grid--five { grid-template-columns: repeat(3, 1fr); }
-  .how-grid--five .how-time { grid-column: span 2; }
+  .how-grid--four { grid-template-columns: repeat(2, 1fr); }
 }
