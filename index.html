@@ -287,9 +287,9 @@
     <p class="eyebrow">10 дней онлайн</p>
     <h2 class="hd h2" id="h-join">Стоимость и запись</h2>
     <ol class="join-steps" data-pending="P-02">
-      <li><b>Оставьте заявку</b> – имя и Telegram в форме ниже.</li>
-      <li><b>Мы напишем вам в Telegram</b> – расскажем о датах, ответим на вопросы и подскажем, как внести донейшн.</li>
-      <li><b>После донейшна</b> добавим вас в закрытый чат программы.</li>
+      <li><b>Напишите нам в Telegram или ВКонтакте</b> – можно сначала просто задать вопрос.</li>
+      <li><b>Переведите донейшн</b> от 350 ₽ – реквизиты пришлём в ответ.</li>
+      <li><b>Пришлите скриншот перевода</b> – добавим вас в закрытый чат программы и пришлём календарь.</li>
     </ol>
   </div>
   <div class="price-card">
@@ -367,7 +367,7 @@
   <div class="wrap faq">
     <div class="faq-head">
       <h2 class="hd h2" id="h-faq">Вопросы</h2>
-      <p class="note">не нашли ответ?<br>спросите нас в Telegram</p>
+      <p class="note">не нашли ответ?<br>напишите нам в мессенджер</p>
     </div>
     <div class="faq-list" data-pending="P-05">
       <div class="faq-item">
@@ -396,7 +396,7 @@
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-7" id="faq-q7">Сколько стоит участие и как внести донейшн?<span class="faq-sign" aria-hidden="true"></span></button></h3>
-        <p class="faq-a" id="faq-7" role="region" aria-labelledby="faq-q7">Донейшн – от 350 ₽ за все десять дней. После заявки мы напишем вам в Telegram и расскажем, как его внести.</p>
+        <p class="faq-a" id="faq-7" role="region" aria-labelledby="faq-q7">Донейшн – от 350 ₽ за все десять дней, переводом. Напишите нам в Telegram или ВКонтакте – пришлём реквизиты.</p>
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-8" id="faq-q8">Что будет после десяти дней? Обязательно ли идти в полную лабораторию?<span class="faq-sign" aria-hidden="true"></span></button></h3>
@@ -406,48 +406,25 @@
   </div>
 </section>
 
-<!-- 10 · Финальная заявка -->
+<!-- 10 · Запись: переписка в мессенджере (форма снята 16.12.2026).
+     Telegram ведёт к @Xenaja, пока нет бота записи — тогда меняется только href. -->
 <section class="form-sec" id="form" aria-labelledby="h-form">
   <div class="form-box">
     <div class="form-intro">
       <h2 class="hd h2 h2--xl" id="h-form">Попробуйте <em>«Точку опоры»</em> в&nbsp;течение 10&nbsp;дней</h2>
-      <p>Оставьте контакт – мы напишем вам в Telegram, расскажем об участии и ответим на вопросы.</p>
+      <p>Напишите нам в мессенджер – ответим на вопросы, пришлём реквизиты для донейшна и добавим вас в чат программы.</p>
       <div class="form-art">
         <img src="img/il-tea-300.webp" srcset="img/il-tea-300.webp 300w, img/il-tea-600.webp 600w" sizes="300px" width="300" height="300" alt="Чашка чая с тонкой струйкой пара рядом со сложенным вязаным пледом" loading="lazy" decoding="async">
       </div>
     </div>
 
-    <form class="lead-form" id="leadForm" novalidate data-pending="F-01">
-      <!-- форма только для записи на 10 дней: выбор программы зафиксирован -->
-      <input type="hidden" name="choice" value="open">
-      <div class="field">
-        <label for="lf-name">Имя</label>
-        <input type="text" id="lf-name" name="name" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="80" required aria-describedby="lf-name-err">
-        <p class="field-err" id="lf-name-err"></p>
+    <div class="contact">
+      <p class="label">Написать в мессенджер</p>
+      <div class="contact-btns">
+        <a class="btn btn--clay" href="https://t.me/Xenaja" target="_blank" rel="noopener" data-contact="tg">Telegram</a>
+        <a class="btn btn--clay" href="https://vk.me/xenaja" target="_blank" rel="noopener" data-contact="vk">ВКонтакте</a>
       </div>
-      <div class="field">
-        <label for="lf-tg">Telegram</label>
-        <input type="text" id="lf-tg" name="tg" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username" maxlength="64" required aria-describedby="lf-tg-err">
-        <p class="field-err" id="lf-tg-err"></p>
-      </div>
-      <!-- ловушка для спам-ботов: человек это поле не видит (DECISIONS, п. 16) -->
-      <div class="hp" aria-hidden="true">
-        <label for="lf-company">Компания</label>
-        <input type="text" id="lf-company" name="company" tabindex="-1" autocomplete="off">
-      </div>
-      <label class="consent" for="lf-consent">
-        <input type="checkbox" id="lf-consent" name="consent" required aria-describedby="lf-consent-err">
-        <span>Даю согласие на обработку персональных данных и принимаю <a href="privacy.html">политику конфиденциальности</a></span>
-      </label>
-      <p class="field-err" id="lf-consent-err"></p>
-      <button class="btn btn--send" type="submit">Записаться на 10 дней</button>
-      <p class="form-note" id="formNote" role="status" aria-live="polite">Свяжемся с вами в Telegram.</p>
-    </form>
-
-    <div class="form-done" id="formDone" hidden>
-      <span class="form-done-dot" aria-hidden="true"></span>
-      <h3 class="hd" id="doneTitle" tabindex="-1">Спасибо</h3>
-      <p>Мы получили заявку на 10 дней и свяжемся с вами в Telegram.</p>
+      <p class="contact-note">Можно сначала просто задать вопрос. Записаться можно через любой из мессенджеров.</p>
     </div>
   </div>
 </section>

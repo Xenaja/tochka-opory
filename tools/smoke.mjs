@@ -61,14 +61,13 @@ for (const w of [375, 768, 1024, 1440]) { await open(w); check(`${w}: нет г�
 await open(375);
 check('один h1', await js('return document.querySelectorAll("h1").length'), 1);
 check('FAQ: 8, открыт первый', await js('return [...document.querySelectorAll(".faq-a")].map(p => !p.hidden)'), [true,false,false,false,false,false,false,false]);
-check('все CTA ведут к форме', await js('return [...document.querySelectorAll("a.btn")].every(a => a.getAttribute("href")==="#form")'), true);
+check('все CTA ведут к форме', await js('return [...document.querySelectorAll("a.btn:not([data-contact])")].every(a => a.getAttribute("href")==="#form")'), true);
 check('цена и CTA на первом экране (812px)', await js('const p=document.querySelector(".offer"), b=document.querySelector(".hero .btn"); return p.getBoundingClientRect().bottom < 812 && b.getBoundingClientRect().bottom < 812'), true);
 await js('document.querySelectorAll(".chk")[0].click(); document.querySelectorAll(".chk")[1].click()');
 check('чек-лист: 2 пункта', await js('return document.getElementById("whoMsg").textContent'), 'Вы узнали себя в 2 из 5. Кажется, стоит попробовать.');
-check('выбор зафиксирован: 10 дней', await js('return document.querySelector("#leadForm").choice.value'), 'open');
-await js('const f=document.getElementById("leadForm"); f.name.value="Мария"; f.tg.value="t.me/maria_k"; f.consent.click(); f.requestSubmit(); await new Promise(r=>setTimeout(r,300))');
-check('отправка: успех', await js('return [document.getElementById("formDone").hidden, document.getElementById("doneTitle").textContent]'), [false, 'Спасибо, Мария']);
-check('кнопка вернула текст', await js('return document.querySelector("#leadForm button").textContent'), 'Записаться на 10 дней');
+check('ссылки в мессенджеры', await js('return [...document.querySelectorAll("#form a[data-contact]")].map(a => [a.dataset.contact, a.href, a.target])'),
+  [['tg', 'https://t.me/Xenaja', '_blank'], ['vk', 'https://vk.me/xenaja', '_blank']]);
+check('формы нет', await js('return document.getElementById("leadForm")'), null);
 const srcs = await js('return [...new Set([...document.images].flatMap(i => [i.currentSrc || i.src, ...(i.srcset ? i.srcset.split(",").map(s => new URL(s.trim().split(" ")[0], location.href).href) : [])]))]');
 const bad = []; for (const s of srcs) { const r = await fetch(s); if (!r.ok) bad.push(s); }
 check(`картинки (${srcs.length})`, bad, []);

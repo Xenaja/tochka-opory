@@ -17,7 +17,8 @@ report() { # $1 — заголовок, дальше вывод grep
 
 report "незакрытые данные (data-pending)" grep -rn 'data-pending="' $SRC --include=*.html --include=*.js
 report "dev-режим не снят" grep -rn 'data-env="dev"' index.html privacy.html
-report "форма не подключена (ENDPOINT = null)" grep -n 'const ENDPOINT = null' js/form.js
+# форма есть не всегда (с 16.12.2026 запись через мессенджер): ENDPOINT проверяем, только если она на странице
+grep -q 'id="leadForm"' index.html && report "форма не подключена (ENDPOINT = null)" grep -n 'const ENDPOINT = null' js/form.js
 # атрибут placeholder у полей — вёрстка, а не заглушка, поэтому слова placeholder в списке нет
 if grep -rniE 'lorem|\+7 000|000-00-00|уточня|заглушк|TODO|example\.com' $SRC; then
   echo "НЕ СДАВАТЬ: плейсхолдеры в разметке"; fail=1

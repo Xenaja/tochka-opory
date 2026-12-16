@@ -1191,3 +1191,26 @@ html.no-notes .note--arrow { display: none; }
 @media (min-width: 640px) {
   .how-grid--four { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ── запись через мессенджер (вместо формы) ── */
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  min-width: 0;
+}
+.contact .label { margin: 0; color: var(--clay-light); }
+.contact-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+.form-box .contact-btns .btn {
+  padding: 20px 30px;
+  font-size: 18px;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+.form-box .contact-btns .btn:hover { color: #FFFFFF; }
+.contact-note { max-width: 28em; font-size: 15px; line-height: 1.55; color: var(--dark-text); }
