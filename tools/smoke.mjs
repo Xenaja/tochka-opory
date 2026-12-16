@@ -66,7 +66,7 @@ check('цена и CTA на первом экране (812px)', await js('const 
 await js('document.querySelectorAll(".chk")[0].click(); document.querySelectorAll(".chk")[1].click()');
 check('чек-лист: 2 пункта', await js('return document.getElementById("whoMsg").textContent'), 'Вы узнали себя в 2 из 5. Кажется, стоит попробовать.');
 check('ссылки в мессенджеры', await js('return [...document.querySelectorAll("#form a[data-contact]")].map(a => [a.dataset.contact, a.href, a.target])'),
-  [['tg', 'https://t.me/Xenaja', '_blank'], ['vk', 'https://vk.me/xenaja', '_blank']]);
+  [['tg', 'https://t.me/ttochka_opory_bot?start=site', '_blank'], ['vk', 'https://vk.me/xenaja', '_blank']]);
 check('формы нет', await js('return document.getElementById("leadForm")'), null);
 const srcs = await js('return [...new Set([...document.images].flatMap(i => [i.currentSrc || i.src, ...(i.srcset ? i.srcset.split(",").map(s => new URL(s.trim().split(" ")[0], location.href).href) : [])]))]');
 const bad = []; for (const s of srcs) { const r = await fetch(s); if (!r.ok) bad.push(s); }

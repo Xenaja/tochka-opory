@@ -34,7 +34,7 @@ img/              WebP 1x/2x, исходники PNG — в папке хэнд�
 - Шлюз: `./gate.sh` — в черновике перечисляет незакрытое, без `noindex` валит публикацию
 - Публикация: `./deploy.sh "что поменяли"` — тесты, шлюз, коммит, push
 
-## Подключение формы (не используется с 16.12.2026: запись через Telegram и ВКонтакте, дальше — бот)
+## Подключение формы (не используется с 16.12.2026: запись через бота @ttochka_opory_bot — проект Projects/tochka-bot — и ВКонтакте)
 1. Организаторы создают бота у @BotFather, добавляют его в свой чат, присылают токен.
 2. chat_id: написать в чат, открыть `https://api.telegram.org/bot<TOKEN>/getUpdates`.
 3. `cd worker && npx wrangler deploy && npx wrangler secret put BOT_TOKEN && npx wrangler secret put CHAT_ID`
