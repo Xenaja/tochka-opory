@@ -44,6 +44,7 @@ export function initForm() {
   const done = document.getElementById('formDone');
   const doneTitle = document.getElementById('doneTitle');
   const NOTE_IDLE = note.textContent;
+  const BTN_IDLE = btn.textContent;
   const utm = readUtm();
 
   const setNote = (msg, isErr) => {
@@ -137,7 +138,7 @@ export function initForm() {
       setNote('Не получилось отправить. Проверьте интернет и попробуйте ещё раз через минуту.', true);
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Отправить';
+      btn.textContent = BTN_IDLE;
       if (!note.classList.contains('is-err')) setNote(NOTE_IDLE);
     }
   });

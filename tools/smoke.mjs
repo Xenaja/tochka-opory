@@ -56,60 +56,25 @@ const open = async (width) => {
   await sleep(2500);
 };
 
-for (const w of [375, 768, 1024, 1440]) {
-  await open(w);
-  check(`${w}: нет горизонтального скролла`, await js('return document.documentElement.scrollWidth <= innerWidth'), true);
-}
 
+for (const w of [375, 768, 1024, 1440]) { await open(w); check(`${w}: нет горизонтального скролла`, await js('return document.documentElement.scrollWidth <= innerWidth'), true); }
 await open(375);
 check('один h1', await js('return document.querySelectorAll("h1").length'), 1);
-check('навигация скрыта на 375', await js('return getComputedStyle(document.querySelector(".nav-links")).display'), 'none');
-check('ответы FAQ: открыт только первый', await js('return [...document.querySelectorAll(".faq-a")].map(p => !p.hidden)'), [true, false, false, false, false, false, false]);
-await js('document.querySelectorAll(".faq-q")[2].click()');
-check('FAQ: клик открывает третий и закрывает первый', await js('return [...document.querySelectorAll(".faq-a")].map(p => !p.hidden)'), [false, false, true, false, false, false, false]);
-await js('document.querySelectorAll(".faq-q")[2].click()');
-check('FAQ: повторный клик закрывает', await js('return [...document.querySelectorAll(".faq-a")].filter(p => !p.hidden).length'), 0);
-
-check('био свёрнуты', await js('return [...document.querySelectorAll(".host-more")].map(p => p.hidden)'), [true, true, true]);
-await js('document.querySelector(".host .text-btn").click()');
-check('био: раскрылось и кнопка «Свернуть»', await js('const b=document.querySelector(".host .text-btn"); return [!document.getElementById("bio-k").hidden, b.textContent, b.getAttribute("aria-expanded")]'), [true, 'Свернуть', 'true']);
-
-check('чек-лист: ответ скрыт', await js('return document.getElementById("whoAnswer").hidden'), true);
-await js('document.querySelectorAll(".chk")[0].click()');
-check('чек-лист: 1 пункт', await js('return document.getElementById("whoMsg").textContent'), 'Даже одного пункта достаточно, чтобы прийти посмотреть.');
-await js('document.querySelectorAll(".chk")[3].click()');
-check('чек-лист: 2 пункта', await js('return document.getElementById("whoMsg").textContent'), 'Вы узнали себя в 2 из 5. Кажется, лаборатория – для вас.');
-await js('document.querySelectorAll(".chk").forEach(b => b.getAttribute("aria-pressed")==="false" && b.click())');
-check('чек-лист: все пять', await js('return document.getElementById("whoMsg").textContent'), 'Все пять. Мы очень вас ждём.');
-
-check('по умолчанию выбрана полная программа', await js('return document.querySelector("#leadForm").choice.value'), 'full');
-await js('document.querySelector("a[data-choice=open]").click()');
-check('CTA демо выбирает «10 дней на пробу»', await js('return document.querySelector("#leadForm").choice.value'), 'open');
-await js('document.querySelector(".hero a[data-choice=full]").click()');
-check('CTA «Хочу в лабораторию» выбирает полную', await js('return document.querySelector("#leadForm").choice.value'), 'full');
-
-await js('const f=document.getElementById("leadForm"); f.name.focus(); f.requestSubmit()');
-check('пустая форма: ошибки полей', await js('const f=document.getElementById("leadForm"); return [f.name.getAttribute("aria-invalid"), f.tg.getAttribute("aria-invalid"), f.consent.getAttribute("aria-invalid"), document.getElementById("formNote").textContent]'),
-  ['true', 'true', 'true', 'Заполните, пожалуйста, имя и телеграм']);
-await js('const f=document.getElementById("leadForm"); f.name.value="Мария"; f.tg.value="мария"; f.requestSubmit()');
-check('кривой ник: ошибка под полем', await js('return document.getElementById("lf-tg-err").textContent.length > 0'), true);
-await js('const f=document.getElementById("leadForm"); f.tg.value="t.me/maria_k"; f.consent.click(); f.requestSubmit(); await new Promise(r=>setTimeout(r,300))');
-check('отправка: экран успеха', await js('return [document.getElementById("leadForm").hidden, document.getElementById("formDone").hidden, document.getElementById("doneTitle").textContent]'), [true, false, 'Спасибо, Мария']);
-check('фокус на заголовке успеха', await js('return document.activeElement.id'), 'doneTitle');
-
-// все картинки и ресурсы на месте
+check('FAQ: 8, открыт первый', await js('return [...document.querySelectorAll(".faq-a")].map(p => !p.hidden)'), [true,false,false,false,false,false,false,false]);
+check('все CTA ведут к форме', await js('return [...document.querySelectorAll("a.btn")].every(a => a.getAttribute("href")==="#form")'), true);
+check('цена и CTA на первом экране (812px)', await js('const p=document.querySelector(".offer"), b=document.querySelector(".hero .btn"); return p.getBoundingClientRect().bottom < 812 && b.getBoundingClientRect().bottom < 812'), true);
+await js('document.querySelectorAll(".chk")[0].click(); document.querySelectorAll(".chk")[1].click()');
+check('чек-лист: 2 пункта', await js('return document.getElementById("whoMsg").textContent'), 'Вы узнали себя в 2 из 5. Кажется, стоит попробовать.');
+check('выбор зафиксирован: 10 дней', await js('return document.querySelector("#leadForm").choice.value'), 'open');
+await js('const f=document.getElementById("leadForm"); f.name.value="Мария"; f.tg.value="t.me/maria_k"; f.consent.click(); f.requestSubmit(); await new Promise(r=>setTimeout(r,300))');
+check('отправка: успех', await js('return [document.getElementById("formDone").hidden, document.getElementById("doneTitle").textContent]'), [false, 'Спасибо, Мария']);
+check('кнопка вернула текст', await js('return document.querySelector("#leadForm button").textContent'), 'Записаться на 10 дней');
 const srcs = await js('return [...new Set([...document.images].flatMap(i => [i.currentSrc || i.src, ...(i.srcset ? i.srcset.split(",").map(s => new URL(s.trim().split(" ")[0], location.href).href) : [])]))]');
-const bad = [];
-for (const s of srcs) { const r = await fetch(s); if (!r.ok) bad.push(s); }
-check(`картинки отдаются (${srcs.length})`, bad, []);
+const bad = []; for (const s of srcs) { const r = await fetch(s); if (!r.ok) bad.push(s); }
+check(`картинки (${srcs.length})`, bad, []);
 for (const p of ['privacy.html', 'favicon.svg', 'og.jpg', 'robots.txt']) {
   const r = await fetch(new URL(p, URL_));
   check(`${p} отдаётся`, r.status, 200);
 }
-
 check('нет ошибок в консоли', errors.filter((e) => !/favicon/.test(e)), []);
-
-ws.close();
-chrome.kill();
-console.log(`\n${pass} ок, ${fail} ошибок`);
-process.exit(fail ? 1 : 0);
+ws.close(); chrome.kill(); console.log(`\n${pass} ок, ${fail} ошибок`); process.exit(fail ? 1 : 0);

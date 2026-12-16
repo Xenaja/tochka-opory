@@ -65,7 +65,7 @@
 /* ── Б, В. «Участие» без повтора списка ──── */
 .join-sum { font-size: 17px; line-height: 1.55; }
 
-/* ── В. Программа по неделям ─────────────── */
+/* ── В. Программа по неделям (недели — в sections.css) ── */
 .prog-day {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -79,38 +79,6 @@
 .prog-day h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; line-height: 1.3; }
 .prog-day p { color: var(--ink-2); }
 
-.prog-weeks { margin: 0; padding: 0; list-style: none; }
-.prog-weeks li {
-  display: grid;
-  gap: 12px 40px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-}
-.prog-weeks li:last-child { border-bottom: 1px solid var(--line); }
-@media (min-width: 860px) {
-  .prog-weeks li { grid-template-columns: 140px 1fr minmax(0, 340px); align-items: start; }
-}
-.prog-n {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  color: var(--clay);
-}
-.prog-n i {
-  flex: none;
-  width: var(--d, 8px);
-  height: var(--d, 8px);
-  border-radius: 50%;
-  background: var(--clay);
-}
-.prog-weeks li:nth-child(2) .prog-n i { --d: 10px; }
-.prog-weeks li:nth-child(3) .prog-n i { --d: 12px; }
-.prog-weeks li:nth-child(4) .prog-n i { --d: 14px; }
-.prog-weeks li:nth-child(5) .prog-n i { --d: 16px; }
-.prog-theme { display: flex; flex-direction: column; gap: 8px; }
-.prog-theme .hd { font-size: calc(28px * var(--hz)); line-height: 1.1; }
-.prog-theme p { color: var(--ink-2); }
 .prog-meet {
   display: flex;
   flex-direction: column;

@@ -34,6 +34,8 @@ function initChecklist() {
   const msg = document.getElementById('whoMsg');
   if (!items.length || !box || !msg) return;
   const total = items.length;
+  /* фразу для «несколько из пяти» страница может задать сама: data-many у #whoAnswer */
+  const many = box.dataset.many || 'Кажется, лаборатория – для вас.';
 
   const render = () => {
     const n = items.filter((b) => b.getAttribute('aria-pressed') === 'true').length;
@@ -42,7 +44,7 @@ function initChecklist() {
       ? 'Все пять. Мы очень вас ждём.'
       : n === 1
         ? 'Даже одного пункта достаточно, чтобы прийти посмотреть.'
-        : `Вы узнали себя в ${n} из ${total}. Кажется, лаборатория – для вас.`;
+        : `Вы узнали себя в ${n} из ${total}. ${many}`;
   };
 
   items.forEach((b) => b.addEventListener('click', () => {
