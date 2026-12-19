@@ -540,6 +540,19 @@ html.no-notes .note--arrow { display: none; }
   color: var(--ink-2);
 }
 .host-more[hidden] { display: none; }
+/* десктоп: плашки «В эти 10 дней» на одном уровне — части карточек (фото, имя, текст, плашка) в общих строках через subgrid */
+@media (min-width: 1024px) {
+  @supports (grid-template-rows: subgrid) {
+    .host {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 18px;
+      align-content: start;
+    }
+    .host > .host-demo { align-self: start; }
+  }
+}
 
 /* ── 7. Десять дней на пробу ─────────────── */
 .ow-sec { padding: 0 var(--gut); }
